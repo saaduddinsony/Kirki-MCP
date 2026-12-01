@@ -19,3 +19,36 @@ jobs:
         run: |
           composer install --no-interaction
           vendor/bin/phpcs
+
+  kirki-boot:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: kirki_mcp_boot
+          MYSQL_USER: kirki_mcp
+          MYSQL_PASSWORD: kirki_mcp
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, zip, curl, mysql
+          tools: composer
+      - name: Boot Kirki 6.4.4 with this plugin
+        env:
+          KIRKI_MCP_DB_HOST: 127.0.0.1
+          KIRKI_MCP_DB_NAME: kirki_mcp_boot
+          KIRKI_MCP_DB_USER: kirki_mcp
+          KIRKI_MCP_DB_PASS: kirki_mcp
+          KIRKI_MCP_WP_VERSION: '7.1.5'
+        run: bash tests/integration/boot-kirki.sh

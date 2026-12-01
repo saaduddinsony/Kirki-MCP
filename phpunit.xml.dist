@@ -8,6 +8,7 @@
 			<file>tests/CoverageTest.php</file>
 			<file>tests/Coverage040Test.php</file>
 			<file>tests/Coverage050Test.php</file>
+			<file>tests/Compatibility644Test.php</file>
 		</testsuite>
 	</testsuites>
 </phpunit>

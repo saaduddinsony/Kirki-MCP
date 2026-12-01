@@ -2,8 +2,11 @@
 /**
  * Kirki eCommerce admin API, reached only when that plugin is active.
  *
- * Kirki eCommerce 1.0.2 (wordpress.org/plugins/kirki-ecommerce, Themeum, GPL)
+ * Kirki eCommerce 1.0.3 (wordpress.org/plugins/kirki-ecommerce, Themeum, GPL)
  * is a standalone store plugin. It does not require the Kirki visual builder.
+ * 1.0.3 keeps the 1.0.2 route list and requires is_combinable on coupon create
+ * and update. Amazon Pay is another installable gateway on the existing
+ * online-payments routes.
  * Merchant routes live under /wp-json/kirki/ecommerce/v1/ and, in the plugin
  * source, are gated by AuthMiddleware + AdminMiddleware (manage_options).
  *
@@ -71,7 +74,8 @@ class Ecommerce_Repository {
 	}
 
 	/**
-	 * Allowed admin routes, verified against kirki-ecommerce 1.0.2 routes/api.php.
+	 * Allowed admin routes, verified against kirki-ecommerce 1.0.3 routes/api.php.
+	 * That file matches 1.0.2. Coupon bodies gain is_combinable in prepare_params().
 	 *
 	 * @return array<int,array{0:string,1:string}>
 	 */
@@ -257,6 +261,7 @@ class Ecommerce_Repository {
 		}
 		$method = strtoupper( (string) $method );
 		$path   = self::normalize_path( $path );
+		$params = self::prepare_params( $method, $path, $params );
 		if ( ! self::is_allowed_route( $method, $path ) ) {
 			throw new \InvalidArgumentException( 'That Kirki eCommerce route is not available through Kirki MCP. Password-change and payment webhook endpoints stay blocked. Other catalog, order, cart, checkout, and payment routes are allowlisted; payment and checkout writes need the store payment-writes opt-in.' );
 		}
@@ -325,6 +330,28 @@ class Ecommerce_Repository {
 		}
 		$data = is_array( $data ) ? $data : array( 'data' => $data );
 		return self::redact( $data );
+	}
+
+	/**
+	 * Fill fields Kirki eCommerce 1.0.3 requires and 1.0.2 clients did not send.
+	 *
+	 * Coupon create and full update reject a body that omits is_combinable.
+	 * The 1.0.3 migration defaults existing coupons to combinable, which is
+	 * how coupons stacked before that flag existed. An explicit value is kept.
+	 *
+	 * @param string $method Method.
+	 * @param string $path Path.
+	 * @param array  $params Body or query.
+	 * @return array
+	 */
+	public static function prepare_params( $method, $path, array $params ) {
+		$method = strtoupper( (string) $method );
+		$path   = self::normalize_path( $path );
+		$coupon = in_array( $method, array( 'POST', 'PUT' ), true ) && 1 === preg_match( '#^/coupons(?:/[\d]+)?$#', $path );
+		if ( $coupon && ! array_key_exists( 'is_combinable', $params ) ) {
+			$params['is_combinable'] = true;
+		}
+		return $params;
 	}
 
 	/**

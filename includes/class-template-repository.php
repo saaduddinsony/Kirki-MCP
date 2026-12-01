@@ -201,6 +201,10 @@ class Template_Repository {
 			throw new \RuntimeException( 'Could not create the export folder.' );
 		}
 		$name = 'kirki-page-' . (int) $page_id . '-' . gmdate( 'YmdHis' ) . '.zip';
+		// Kirki 6.4.4 rejects export names that still contain spaces.
+		if ( function_exists( 'sanitize_file_name' ) ) {
+			$name = sanitize_file_name( $name );
+		}
 		$path = $dir . '/' . $name;
 		$zip  = new \ZipArchive();
 		if ( true !== $zip->open( $path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE ) ) {

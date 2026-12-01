@@ -1,13 +1,22 @@
-# Feature coverage matrix (Kirki MCP 0.5.0)
+# Feature coverage matrix (Kirki MCP 0.5.1)
+
+0.5.1 rechecked this matrix against free [Kirki](https://kirki.com) 6.4.4 (WordPress.org, 26 November 2026, tested up to WordPress 7.1.5), [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.3 (1 December 2026), and [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.0. Kirki Pro 6.4.4 is the public add-on paired with that free release. No Pro 6.4.4 package is in this repository, so Pro runtime behavior was not executed for 0.5.1. The 0.4.0/0.5.0 rows below stay the historical snapshot.
 
 This matrix compares what an agent can do through Kirki MCP against:
 
-- Free [Kirki](https://kirki.com) 6.4.3 (visual builder **and** the Customizer toolkit in the same plugin)
-- [Kirki Pro](https://kirki.com) 6.4.3 (thin add-on that swaps in the Pro editor script, a License submenu, and access to official CloudFront catalogs; it is not a second copy of the builder)
-- [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.2 (standalone Themeum plugin, slug `kirki-ecommerce`; it does **not** require the Kirki builder)
-- [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.0 (slug `kirki-woocommerce-bridge`; requires WooCommerce 8.0+ and Kirki 6.4.x)
+- Free Kirki 6.4.4 (visual builder **and** the Customizer toolkit in the same plugin)
+- Kirki Pro 6.4.4 (thin add-on that swaps in the Pro editor script, a License submenu, and access to official CloudFront catalogs; it is not a second copy of the builder)
+- Kirki eCommerce 1.0.3 (standalone Themeum plugin, slug `kirki-ecommerce`; it does **not** require the Kirki builder)
+- Kirki WooCommerce Bridge 1.0.0 (slug `kirki-woocommerce-bridge`; requires WooCommerce 8.0+ and Kirki 6.4.x)
 
-Sources used for the 0.5.0 audit: Bridge 1.0.0 (`docs/API.md`, `KirkiWoo\Operations::all()`), plus the 0.4.0 sources: Kirki 6.4.3 (wordpress.org), Kirki Pro 6.4.3 (`kirki-pro/`, installed locally, no license key captured), kirki-ecommerce 1.0.2 (wordpress.org + plugin source, including `routes/api.php`), and the 0.3.0 ability surface. Pro is not bundled or redistributed.
+Sources used for the 0.5.1 check: Kirki 6.4.4 vs 6.4.3 PHP diff (wordpress.org zips), kirki-ecommerce 1.0.3 vs 1.0.2 (`routes/api.php` unchanged; coupon `is_combinable` added), Bridge 1.0.0 (`KirkiWoo\Operations::all()`), and kirki.com/releases. The 0.5.0 audit used Bridge 1.0.0 plus Kirki 6.4.3, Kirki Pro 6.4.3 (`kirki-pro/`, installed locally, no license key captured), and kirki-ecommerce 1.0.2. Pro is not bundled or redistributed.
+
+0.5.1 compatibility notes that do not add a new ability:
+
+- Text lists stay `isTextList` paragraphs. Kirki 6.4.4 renders the `ul`/`ol` and animation spans.
+- Coupon create and update default a missing `is_combinable` to `true`.
+- Customizer fields are registered on `init` priority 20 so they do not trip Kirki 6.4.4's pre-init textdomain deferral.
+- `get-site-context.compatibility` reports the tested versions. `kirki_pro_package_verified` is false in 0.5.1.
 
 Legend: **Supported** is available through an ability in 0.5.0 (0.4.0 columns keep the previous snapshot). **Partial** is available with documented limits. **Withheld** is intentionally blocked. **Gap** would mean a remaining unimplemented product feature; none of the 0.3.0 product gaps remain except the withheld payment-webhook and password-change surfaces and version gating.
 
@@ -61,9 +70,9 @@ Responsive, tabs, input slider, headlines/dividers, and margin/padding controls 
 | Import a catalog item | Official CDN zip | Gap | Supported | `apply-catalog-template`. Requires `confirm: true`. If the first download fails, a stored site license is appended in memory (`license_key`, `host`) and is never returned. A valid Pro license may be required for some zips; 0.4.0 was tested without a captured key |
 | Exercise Pro-only editor chrome | Pro editor JS | Partial | Partial | Data format (dynamic content, interactions, catalogs) is covered. Extra Pro UI chrome that is editor-only is not cloned |
 
-## Kirki eCommerce 1.0.2
+## Kirki eCommerce 1.0.3
 
-Standalone plugin: [wordpress.org/plugins/kirki-ecommerce](https://wordpress.org/plugins/kirki-ecommerce/). REST namespace `kirki/ecommerce/v1`. Admin routes in the 1.0.2 source are behind Auth + Admin (`manage_options`).
+Standalone plugin: [wordpress.org/plugins/kirki-ecommerce](https://wordpress.org/plugins/kirki-ecommerce/). REST namespace `kirki/ecommerce/v1`. Admin routes in the 1.0.3 source are behind Auth + Admin (`manage_options`). `routes/api.php` is unchanged from 1.0.2. Coupon create and update require `is_combinable` (boolean). MCP sends `true` when the agent omits it. Order calculate and create accept optional `excluded_coupon_codes`. Amazon Pay is an installable gateway on the existing online-payments routes.
 
 Abilities: `ecommerce-status`, `ecommerce-get`, `ecommerce-mutate`, `set-store-payment-writes`, `list-audit-log`. DELETE requires `confirm: true`. `dry_run: true` previews a call without hitting REST. Secret fields are redacted on the way out and are never written to the audit log.
 

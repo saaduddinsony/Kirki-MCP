@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.1
+
+- Checked against free Kirki 6.4.4 (26 November 2026, WordPress.org tested up to 7.1.5), Kirki eCommerce 1.0.3 (1 December 2026), and Kirki WooCommerce Bridge 1.0.0. Nothing newer than Kirki 6.4.4 is published on WordPress.org or kirki.com/releases. Builder abilities stay on 6.4.x (`>= 6.4.0` and `< 6.5.0`).
+- Kirki 6.4.4 keeps the page, symbol, global-data, and template class methods this plugin calls. Its preview escapes link hrefs, skips the extra paragraph wrapper around text lists, and fixes Customizer typography font-weight inside Kirki. List items stay newline-separated plain text; Kirki adds animation spans at render time. SVG viewBox defaults and the Lottie lockdown are editor and preview behavior. This plugin does not emit svg or lottie elements and does not enqueue scripts, so it does not collide with Kirki's `kirki` or `kirki-editor` handles.
+- Customizer registry fields are applied on `init` priority 20, after Kirki loads the `kirki` textdomain on `init` priority 10. That avoids the pre-init `_load_textdomain_just_in_time` path Kirki 6.4.4 deferred.
+- Kirki eCommerce 1.0.3 does not add REST routes. Coupon create and update now require `is_combinable`. Omitted values are sent as `true` (the 1.0.2 stacking behavior and the 1.0.3 migration default). An explicit `false` is kept. `excluded_coupon_codes` and Amazon Pay pass through the existing order and online-payments routes.
+- `get-site-context` includes `compatibility` (tested Kirki, Pro target, WordPress, eCommerce, Bridge). `kirki_pro_package_verified` is false: Kirki Pro 6.4.4 is listed on kirki.com and third-party catalogs, and no legally obtained Pro 6.4.4 package is in this repo or CI. A Pro version outside 6.4.x sets `pro_version_notice`.
+- Page-pack zip names go through `sanitize_file_name`, matching Kirki 6.4.4's export filename fix. Site packs still use Kirki's `TemplateExport` / `TemplateImport`, including the 6.4.4 backslash and unguessable zip-name changes.
+- Boot test: `tests/integration/boot-kirki.sh` (also a GitHub Actions job) installs WordPress 7.1.5, Kirki 6.4.4, MCP Adapter, Kirki eCommerce 1.0.3, WooCommerce, and Bridge 1.0.0 with this plugin.
+- No Bridge API change is required for 1.0.0. The woo-* catalog still mirrors `KirkiWoo\Operations::all()`.
+
 ## 0.5.0
 
 - Adds full [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.0 support. All 21 official operations are proxied as `kirki-mcp/woo-*` abilities (`woo-get-status` through `woo-delete-design`) with the official schemas, `edit_posts` / `manage_woocommerce` caps, and readonly / destructive / idempotent hints.
