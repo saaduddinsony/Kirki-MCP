@@ -1028,7 +1028,7 @@ class Abilities {
 			),
 			'ecommerce-mutate'            => self::tool(
 				'Create or update Kirki eCommerce data',
-				'POST, PUT, PATCH, or DELETE an allowlisted kirki/ecommerce/v1 admin route. DELETE requires confirm: true. Payment, checkout, cart, and gateway-install writes are blocked until an administrator enables set-store-payment-writes. Credential fields are write-only and never returned. Use dry_run: true to preview. Incoming payment webhooks and customer password-change stay blocked.',
+				'POST, PUT, PATCH, or DELETE an allowlisted kirki/ecommerce/v1 admin route. DELETE requires confirm: true. Payment, checkout, cart, and gateway-install writes are blocked until an administrator enables set-store-payment-writes. Credential fields are write-only and never returned. Use dry_run: true to preview. Incoming payment webhooks and customer password-change stay blocked. Coupon create and update on Kirki eCommerce 1.0.3 require is_combinable; when that key is omitted it is sent as true, which is how coupons stacked before 1.0.3. Amazon Pay uses the existing online-payments install route.',
 				false,
 				array(
 					'type'       => 'object',
@@ -1417,6 +1417,7 @@ class Abilities {
 					'kirki_ecommerce'          => Ecommerce_Repository::status(),
 					'kirki_woocommerce_bridge' => Woo_Bridge_Repository::status(),
 					'store_payment_writes'     => Access::store_payment_writes_allowed(),
+					'compatibility'            => Compatibility::report(),
 					'builder_supported'        => ( '' === $reason ),
 					'supported_range'          => array(
 						'minimum' => $min,

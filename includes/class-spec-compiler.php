@@ -55,7 +55,9 @@ class Spec_Compiler {
 				'classes is a list of global class names from upsert-global-class.',
 				'navigation items are {text, href or link_key}. The menu stays visible at every width.',
 				'form fields are {name, label, type, required, options}. Types: text, email, tel, url, textarea, select, checkbox, radio. success_message and error_message are shown after submit.',
-				'video uses src (https URL). slider slides are {elements, styles, title}. tabs are {title, elements} and optional active (0-based index). These match the free Kirki 6.4.2 renderer.',
+				'video uses src (https URL). slider slides are {elements, styles, title}. tabs are {title, elements} and optional active (0-based index). These match the free Kirki 6.4.4 renderer.',
+				'A list is a paragraph with isTextList and one item per line. Kirki 6.4.4 turns that into a ul or ol. It adds span wrappers only while splitting text for an animation, so items stay plain text here.',
+				'SVG viewBox defaults and the Lottie auto-init lockdown live in the Kirki 6.4.4 editor and preview. This spec does not emit svg or lottie elements and does not turn Lottie expression evaluation back on.',
 				'hide_on is md, tablet, or mobile. inline mixes strings and {text, href} links inside a paragraph.',
 				'Do not send raw Kirki JSON. Use this spec.',
 			),
@@ -556,6 +558,9 @@ class Spec_Compiler {
 					'tag'      => 'span',
 				);
 			case 'list':
+				// Kirki 6.4.4 still stores text lists as one paragraph (isTextList)
+				// whose contents are split on newlines. The preview adds the ul/ol
+				// and any animation spans. Do not store those spans.
 				$items = isset( $spec['items'] ) && is_array( $spec['items'] ) ? $spec['items'] : array();
 				$lines = array();
 				foreach ( $items as $item ) {

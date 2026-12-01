@@ -7,7 +7,7 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 if ( ! defined( 'KIRKI_MCP_VERSION' ) ) {
-	define( 'KIRKI_MCP_VERSION', '0.5.0' );
+	define( 'KIRKI_MCP_VERSION', '0.5.1' );
 }
 
 if ( ! function_exists( 'wp_parse_url' ) ) {
@@ -89,6 +89,20 @@ if ( ! function_exists( 'get_current_user_id' ) ) {
 	 */
 	function get_current_user_id() {
 		return 0;
+	}
+}
+
+if ( ! function_exists( 'apply_filters' ) ) {
+	/**
+	 * Test stand-in. Returns the passed value unchanged.
+	 *
+	 * @param string $hook Hook name.
+	 * @param mixed  $value Value.
+	 * @return mixed
+	 */
+	function apply_filters( $hook, $value ) {
+		unset( $hook );
+		return $value;
 	}
 }
 
