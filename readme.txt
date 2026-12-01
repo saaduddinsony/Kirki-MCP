@@ -60,7 +60,7 @@ Yes, with `kirki-mcp/publish-page`, and only when the user can publish pages.
 * Checked against free Kirki 6.4.4 (26 November 2026, tested up to WordPress 7.1.5), Kirki eCommerce 1.0.3, and Kirki WooCommerce Bridge 1.0.0. Builder abilities stay on the 6.4.x line.
 * Kirki eCommerce 1.0.3 coupon create and update require is_combinable. When an agent omits it, the proxy sends true so coupons keep stacking the way they did in 1.0.2. An explicit false is preserved. Amazon Pay uses the existing online-payments routes.
 * Customizer fields stay registered on init, after Kirki 6.4.4 loads its textdomain, so field labels are not translated before init.
-* get-site-context includes the tested version report. Kirki Pro 6.4.4 is the public target; the commercial package is not in this repository and was not executed.
+* get-site-context includes the tested version report. Official Kirki Pro 6.4.4 loads beside free Kirki and reports unlicensed when no key is stored. Premium zip downloads stay unavailable without that key. The Pro package is not distributed with this plugin.
 * Boot test: tests/integration/boot-kirki.sh installs WordPress 7.1.5, Kirki 6.4.4, Kirki eCommerce 1.0.3, WooCommerce, the Bridge, MCP Adapter, and this plugin, then checks classes, abilities, and a draft page.
 
 = 0.5.0 =

@@ -14,7 +14,7 @@ Pages are stored in the same post meta Kirki's editor writes (`kirki` for the el
 - PHP 7.4 or newer
 - The [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin
 - Kirki 6.4.x for visual-builder abilities (tested with 6.4.4 on WordPress 7.1.5; 6.5 and 7 are not supported)
-- Optional: Kirki Pro 6.4.x (detected at runtime; this plugin never returns the license key). Pro 6.4.4 is the public release paired with free 6.4.4. The commercial package is not in this repository, so that add-on was not executed here.
+- Optional: Kirki Pro 6.4.x (detected at runtime; this plugin never returns the license key). Official Pro 6.4.4 was booted beside free 6.4.4 without a license key. The package is not in this repository.
 - Optional: [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.x (standalone; the Kirki builder is not required; tested with 1.0.3)
 - Optional: [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.x (requires WooCommerce and Kirki 6.4.x; tested with Bridge 1.0.0)
 
@@ -236,6 +236,6 @@ The full before/after matrix is [docs/GAPS.md](docs/GAPS.md). A WooCommerce prod
 
 - Incoming Kirki eCommerce payment webhooks and customer password-change stay blocked.
 - Some official premium template zips may require a stored Kirki Pro license on the site. Catalog listing does not. The license key is never returned.
-- Supported builder range is Kirki `>= 6.4.0` and `< 6.5.0`, tested against free Kirki 6.4.4, WordPress 7.1.5, Kirki eCommerce 1.0.3, and Kirki WooCommerce Bridge 1.0.0. Kirki Pro 6.4.4 is the targeted add-on; its package was not available to run. `kirki_mcp_supported_kirki_range` can widen the builder range after you have checked that build. The stored JSON is not a public schema.
+- Supported builder range is Kirki `>= 6.4.0` and `< 6.5.0`, tested against free Kirki 6.4.4, WordPress 7.1.5, Kirki eCommerce 1.0.3, and Kirki WooCommerce Bridge 1.0.0. Official Kirki Pro 6.4.4 was booted beside them without a license key: the plugin loads and the public catalog lists, and premium zip downloads return 403 until a site license exists. `kirki_mcp_supported_kirki_range` can widen the builder range after you have checked that build. The stored JSON is not a public schema.
 - Coupon create and update calls omit `is_combinable` only when the agent leaves it out. Kirki eCommerce 1.0.3 requires the field, and this plugin then sends `true` (the 1.0.2 stacking behavior). Send `false` when a coupon must not combine.
 - Amazon Q CLI official HTTP examples do not show a Basic application-password header; Goose official `streamable_http` examples do not either. Those clients use the documented stdio bridge. Trae’s official `headers` schema is shipped.

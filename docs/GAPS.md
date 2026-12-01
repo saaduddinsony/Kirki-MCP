@@ -1,6 +1,6 @@
 # Feature coverage matrix (Kirki MCP 0.5.1)
 
-0.5.1 rechecked this matrix against free [Kirki](https://kirki.com) 6.4.4 (WordPress.org, 26 November 2026, tested up to WordPress 7.1.5), [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.3 (1 December 2026), and [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.0. Kirki Pro 6.4.4 is the public add-on paired with that free release. No Pro 6.4.4 package is in this repository, so Pro runtime behavior was not executed for 0.5.1. The 0.4.0/0.5.0 rows below stay the historical snapshot.
+0.5.1 rechecked this matrix against free [Kirki](https://kirki.com) 6.4.4 (WordPress.org, 26 November 2026, tested up to WordPress 7.1.5), [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.3 (1 December 2026), and [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.0. Official Kirki Pro 6.4.4 was then booted on a disposable site with free Kirki 6.4.4, this plugin, eCommerce 1.0.3, and Bridge 1.0.1. No license key was present, so licensed zip downloads were not run. The Pro package is not in this repository or CI. The 0.4.0/0.5.0 rows below stay the historical snapshot.
 
 This matrix compares what an agent can do through Kirki MCP against:
 
