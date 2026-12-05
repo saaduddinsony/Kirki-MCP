@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- Kirki 6.4.5 compatibility: 6.4.5 removed `Kirki\HelperFunctions::get_initial_view_ports()`, which made `get-site-context` fatal on a fresh install (no saved viewport controller). The default viewport list now falls back to `GlobalDataManager::get_initial_viewports()` through the `GlobalData` facade, and still uses the old helper on 6.4.0–6.4.4.
+- Smoke-tested on free Kirki 6.4.5 + Kirki eCommerce 1.0.3 + WooCommerce 11.3.1 + Bridge 1.0.0 (WordPress 7.1.5): get-site-context, set-global-variables, upsert-global-class, create-page, add-section, create-symbol, set-interactions, update-custom-code, register-font, export-page-template, preview-template-zip, import-template-zip, publish-page. Every other GlobalData/Page facade method the plugin calls was checked directly on 6.4.5.
+
 ## 0.5.1
 
 - Checked against free Kirki 6.4.4 (26 November 2026, WordPress.org tested up to 7.1.5), Kirki eCommerce 1.0.3 (1 December 2026), and Kirki WooCommerce Bridge 1.0.0. Nothing newer than Kirki 6.4.4 is published on WordPress.org or kirki.com/releases. Builder abilities stay on 6.4.x (`>= 6.4.0` and `< 6.5.0`).

@@ -33,7 +33,7 @@ class Global_Repository {
 		}
 		if ( ! is_array( $controller ) || empty( $controller ) ) {
 			$controller = array(
-				'viewport' => \Kirki\HelperFunctions::get_initial_view_ports(),
+				'viewport' => self::initial_viewports(),
 			);
 		}
 
@@ -690,5 +690,26 @@ class Global_Repository {
 			throw new \InvalidArgumentException( 'Class names must start with a letter and use only letters, numbers, hyphens, and underscores.' );
 		}
 		return $name;
+	}
+
+	/**
+	 * Default viewport controller. Kirki <= 6.4.4 exposed
+	 * HelperFunctions::get_initial_view_ports(); 6.4.5 moved it to
+	 * GlobalDataManager::get_initial_viewports() behind the GlobalData facade.
+	 *
+	 * @return array
+	 */
+	public static function initial_viewports() {
+		if ( method_exists( '\Kirki\HelperFunctions', 'get_initial_view_ports' ) ) {
+			return \Kirki\HelperFunctions::get_initial_view_ports();
+		}
+		if ( class_exists( '\Kirki\App\Managers\GlobalDataManager' ) && method_exists( '\Kirki\App\Managers\GlobalDataManager', 'get_initial_viewports' ) ) {
+			try {
+				return \Kirki\App\Supports\Facades\GlobalData::get_initial_viewports();
+			} catch ( \Throwable $e ) {
+				return array();
+			}
+		}
+		return array();
 	}
 }
