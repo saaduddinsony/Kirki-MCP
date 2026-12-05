@@ -13,7 +13,7 @@ Pages are stored in the same post meta Kirki's editor writes (`kirki` for the el
 - WordPress 6.9 or newer
 - PHP 7.4 or newer
 - The [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin
-- Kirki 6.4.x for visual-builder abilities (tested with 6.4.4 on WordPress 7.1.5; 6.5 and 7 are not supported)
+- Kirki 6.4.x for visual-builder abilities (tested with 6.4.4 and 6.4.5 on WordPress 7.1.5; 6.5 and 7 are not supported)
 - Optional: Kirki Pro 6.4.x (detected at runtime; this plugin never returns the license key). Official Pro 6.4.4 was booted beside free 6.4.4 without a license key. The package is not in this repository.
 - Optional: [Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/) 1.0.x (standalone; the Kirki builder is not required; tested with 1.0.3)
 - Optional: [Kirki WooCommerce Bridge](https://github.com/saaduddinsony/kirki-woocommerce-bridge) 1.0.x (requires WooCommerce and Kirki 6.4.x; tested with Bridge 1.0.0)
