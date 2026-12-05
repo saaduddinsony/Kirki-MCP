@@ -4,7 +4,7 @@ Tags: kirki, mcp, ai, page-builder, abilities
 Requires at least: 6.9
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ Kirki 6.4.x only. It was tested with free Kirki 6.4.4 on WordPress 7.1.5. Kirki 
 Yes, with `kirki-mcp/publish-page`, and only when the user can publish pages.
 
 == Changelog ==
+
+= 0.5.3 =
+* Symbol migration no longer exhausts memory on sites with large symbols: each symbol's data is read once instead of twice, its meta cache is dropped after it is processed, symbols stored larger than a safe share of the memory limit are skipped and logged, and the memory limit is raised to the admin limit first.
+* The migration records one attempt per plugin version before it starts, so a fatal error during it cannot repeat on every wp-admin load.
 
 = 0.5.1 =
 * Checked against free Kirki 6.4.4 (26 November 2026, tested up to WordPress 7.1.5), Kirki eCommerce 1.0.3, and Kirki WooCommerce Bridge 1.0.0. Builder abilities stay on the 6.4.x line.

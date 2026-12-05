@@ -534,6 +534,23 @@ class Symbol_Repository {
 	 * @return void
 	 */
 	public static function migrate_plugin_symbols( array $explicit_ids = array() ) {
+		// One attempt per plugin version. The marker is written before the loop so a fatal
+		// (for example memory exhaustion on a very large symbol) cannot repeat on every admin load.
+		if ( function_exists( 'get_option' ) && empty( $explicit_ids ) ) {
+			$attempt = defined( 'KIRKI_MCP_VERSION' ) ? KIRKI_MCP_VERSION : '1';
+			if ( $attempt === (string) get_option( 'kirki_mcp_symbol_migration_attempt', '' ) ) {
+				if ( function_exists( 'update_option' ) ) {
+					update_option( 'kirki_mcp_symbol_root_ids', '1' );
+				}
+				return;
+			}
+			if ( function_exists( 'update_option' ) ) {
+				update_option( 'kirki_mcp_symbol_migration_attempt', $attempt, false );
+			}
+		}
+		if ( function_exists( 'wp_raise_memory_limit' ) ) {
+			wp_raise_memory_limit( 'admin' );
+		}
 		try {
 			if ( function_exists( 'get_posts' ) ) {
 				$posts = get_posts(
@@ -547,17 +564,26 @@ class Symbol_Repository {
 				foreach ( $posts as $post_id ) {
 					$post_id = (int) $post_id;
 					try {
-						$raw    = Plugin::read_raw_post_meta( $post_id, 'kirki' );
-						$latest = Plugin::read_raw_post_meta( $post_id, 'kirki' );
-						$basis  = ( is_array( $latest ) && $latest !== $raw ) ? $latest : $raw;
+						if ( self::meta_too_large( $post_id ) ) {
+							error_log( 'Kirki MCP symbol migration skipped ' . $post_id . ': symbol data is too large to load safely.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+							continue;
+						}
+						// Read once: a second read doubled peak memory without changing the result.
+						$basis  = Plugin::read_raw_post_meta( $post_id, 'kirki' );
 						$marker = '1' === (string) get_post_meta( $post_id, 'kirki_mcp_symbol', true );
 						$next   = self::migrate_one( $post_id, $basis, in_array( $post_id, $explicit_ids, true ) || $marker );
 						if ( is_array( $basis ) && $next !== $basis ) {
 							Plugin::write_raw_post_meta( $post_id, 'kirki', $next );
 							Plugin::write_raw_post_meta( $post_id, 'kirki_mcp_symbol', '1' );
 						}
+						unset( $basis, $next );
 					} catch ( \Throwable $error ) {
 						error_log( 'Kirki MCP symbol migration skipped ' . $post_id . ': ' . $error->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+					} finally {
+						// get_post_meta primes the object cache with every symbol's full data; drop it per symbol.
+						if ( function_exists( 'wp_cache_delete' ) ) {
+							wp_cache_delete( $post_id, 'post_meta' );
+						}
 					}
 				}
 			}
@@ -567,6 +593,25 @@ class Symbol_Repository {
 		if ( function_exists( 'update_option' ) ) {
 			update_option( 'kirki_mcp_symbol_root_ids', '1' );
 		}
+	}
+
+	/**
+	 * Symbols whose stored data is larger than a quarter of the memory limit are not loaded.
+	 *
+	 * @param int $post_id Symbol post id.
+	 * @return bool
+	 */
+	public static function meta_too_large( $post_id ) {
+		global $wpdb;
+		if ( ! isset( $wpdb ) || ! is_object( $wpdb ) || ! method_exists( $wpdb, 'get_var' ) ) {
+			return false;
+		}
+		$bytes = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(LENGTH(meta_value)) FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s", (int) $post_id, 'kirki' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$limit = function_exists( 'wp_convert_hr_to_bytes' ) ? wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) ) : 0;
+		if ( $limit <= 0 ) {
+			return false;
+		}
+		return $bytes * 6 > $limit; // unserialized arrays take several times the stored size.
 	}
 
 	/**

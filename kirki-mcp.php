@@ -14,7 +14,7 @@
  * Plugin Name:       Kirki MCP
  * Plugin URI:        https://github.com/saaduddinsony/Kirki-MCP
  * Description:       Build and edit Kirki, Kirki Pro, Kirki eCommerce, and Kirki WooCommerce Bridge sites from any MCP-capable AI agent. Requires the official WordPress MCP Adapter. Builder features need Kirki 6.4.x.
- * Version:           0.5.2
+ * Version:           0.5.3
  * Requires at least: 6.9
  * Tested up to:      7.1.5
  * Requires PHP:      7.4
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KIRKI_MCP_VERSION', '0.5.2' );
+define( 'KIRKI_MCP_VERSION', '0.5.3' );
 define( 'KIRKI_MCP_FILE', __FILE__ );
 define( 'KIRKI_MCP_DIR', plugin_dir_path( __FILE__ ) );
 
