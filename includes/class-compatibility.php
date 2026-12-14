@@ -22,6 +22,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Compatibility {
 
 	/**
+	 * Free Kirki release this plugin was checked against.
+	 */
+	const TESTED_KIRKI = '6.4.4';
+
+	/**
+	 * Kirki Pro release paired with that free build on kirki.com.
+	 *
+	 * The Pro package is commercial and is not in this repository, so the
+	 * number is the public target, not a package this test suite executed.
+	 */
+	const TESTED_KIRKI_PRO = '6.4.4';
+
+	/**
+	 * WordPress release used for the boot check.
+	 */
+	const TESTED_WORDPRESS = '7.1.5';
+
+	/**
+	 * Kirki eCommerce release whose admin routes were diffed.
+	 */
+	const TESTED_ECOMMERCE = '1.0.3';
+
+	/**
+	 * Kirki WooCommerce Bridge release the woo-* catalog mirrors.
+	 */
+	const TESTED_BRIDGE = '1.0.0';
+
+	/**
 	 * Inclusive minimum and exclusive maximum.
 	 *
 	 * @return array{0:string,1:string}
@@ -49,7 +77,7 @@ class Compatibility {
 		}
 		$missing = self::missing_classes();
 		if ( $missing ) {
-			return 'Kirki ' . KIRKI_VERSION . ' is missing ' . implode( ', ', $missing ) . '. Kirki MCP was tested against Kirki 6.4.2.';
+			return 'Kirki ' . KIRKI_VERSION . ' is missing ' . implode( ', ', $missing ) . '. Kirki MCP was tested against Kirki ' . self::TESTED_KIRKI . '.';
 		}
 		return '';
 	}
@@ -114,5 +142,41 @@ class Compatibility {
 	 */
 	public static function pro_plugin_version() {
 		return defined( 'KIRKI_PRO_VERSION' ) ? (string) KIRKI_PRO_VERSION : '';
+	}
+
+	/**
+	 * Notice when an installed Pro add-on is outside the 6.4.x line.
+	 *
+	 * An empty string means Pro is absent or its version is inside 6.4.x.
+	 * A missing version constant does not warn: older Pro builds only expose classes.
+	 *
+	 * @return string
+	 */
+	public static function pro_version_notice() {
+		$version = self::pro_plugin_version();
+		if ( '' === $version ) {
+			return '';
+		}
+		if ( version_compare( $version, '6.4.0', '<' ) || version_compare( $version, '6.5.0', '>=' ) ) {
+			return 'Kirki Pro ' . $version . ' is outside the 6.4.x line Kirki MCP ' . KIRKI_MCP_VERSION . ' was checked against (target ' . self::TESTED_KIRKI_PRO . ').';
+		}
+		return '';
+	}
+
+	/**
+	 * Versions this release was checked against. Safe to return to agents.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function report() {
+		return array(
+			'tested_kirki'               => self::TESTED_KIRKI,
+			'tested_kirki_pro'           => self::TESTED_KIRKI_PRO,
+			'kirki_pro_package_verified' => false,
+			'tested_wordpress'           => self::TESTED_WORDPRESS,
+			'tested_ecommerce'           => self::TESTED_ECOMMERCE,
+			'tested_woocommerce_bridge'  => self::TESTED_BRIDGE,
+			'pro_version_notice'         => self::pro_version_notice(),
+		);
 	}
 }

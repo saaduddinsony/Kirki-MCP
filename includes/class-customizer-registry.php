@@ -73,6 +73,13 @@ class Customizer_Registry {
 	 * @return void
 	 */
 	public static function boot() {
+		/*
+		 * Kirki 6.4.4 defers Customizer fields created before init so their
+		 * labels are not translated too early. It also loads the kirki
+		 * textdomain on init (priority 10). Registering here, on init at 20,
+		 * runs after that load. Moving this to plugins_loaded would hand the
+		 * fields to Kirki's pre-init path.
+		 */
 		add_action( 'init', array( self::class, 'apply' ), 20 );
 	}
 
