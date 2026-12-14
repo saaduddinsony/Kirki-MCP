@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.saaduddinsony/kirki-mcp",
+  "title": "Kirki MCP",
+  "description": "Build and edit Kirki WordPress sites from any MCP client. Self-hosted WordPress plugin.",
+  "version": "0.5.3",
+  "repository": {
+    "url": "https://github.com/saaduddinsony/Kirki-MCP",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/saaduddinsony/Kirki-MCP#readme",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{site_host}/wp-json/mcp/mcp-adapter-default-server",
+      "variables": {
+        "site_host": {
+          "description": "Host of your WordPress site with Kirki MCP, the MCP Adapter and Kirki installed, e.g. example.com (no https://)",
+          "isRequired": true
+        }
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Basic auth: the word Basic, a space, then Base64 of WORDPRESS_USERNAME:APPLICATION_PASSWORD",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
