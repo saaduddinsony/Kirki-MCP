@@ -10,7 +10,7 @@ The site needs all of these:
 
 - WordPress 6.9 or newer, PHP 7.4 or newer
 - The **MCP Adapter** plugin (https://wordpress.org/plugins/mcp-adapter/), active
-- **Kirki** 6.4.x, active (the released Kirki MCP 0.5.0 is tested with Kirki 6.4.3; on Kirki 6.4.6 the released 0.5.0 returns an error from kirki-mcp/get-site-context)
+- **Kirki** 6.4.x, active (Kirki MCP 0.5.3 supports Kirki 6.4.0 to 6.4.6; it was tested on Kirki 6.4.3 and 6.4.6)
 - **Kirki MCP** itself, from the release zip: https://github.com/saaduddinsony/Kirki-MCP/releases
 - Optional: Kirki Pro, Kirki eCommerce 1.0.x, Kirki WooCommerce Bridge 1.0.x (needs WooCommerce)
 

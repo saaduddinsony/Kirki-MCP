@@ -3,7 +3,7 @@
   "name": "io.github.saaduddinsony/kirki-mcp",
   "title": "Kirki MCP",
   "description": "Build and edit Kirki WordPress sites from any MCP client. Self-hosted WordPress plugin.",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "repository": {
     "url": "https://github.com/saaduddinsony/Kirki-MCP",
     "source": "github"
