@@ -538,7 +538,7 @@ class Symbol_Repository {
 		// (for example memory exhaustion on a very large symbol) cannot repeat on every admin load.
 		if ( function_exists( 'get_option' ) && empty( $explicit_ids ) ) {
 			$attempt = defined( 'KIRKI_MCP_VERSION' ) ? KIRKI_MCP_VERSION : '1';
-			if ( $attempt === (string) get_option( 'kirki_mcp_symbol_migration_attempt', '' ) ) {
+			if ( (string) get_option( 'kirki_mcp_symbol_migration_attempt', '' ) === $attempt ) {
 				if ( function_exists( 'update_option' ) ) {
 					update_option( 'kirki_mcp_symbol_root_ids', '1' );
 				}
